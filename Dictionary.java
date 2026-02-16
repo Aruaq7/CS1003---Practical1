@@ -8,7 +8,7 @@ public class Dictionary {
 
     public Dictionary(String fileName) throws IOException {
         BufferedReader reader = new BufferedReader(new FileReader(fileName)); 
-        String word = "";
+        String word;
         while ((word = reader.readLine()) != null) {
             this.words.add(word);
         }  

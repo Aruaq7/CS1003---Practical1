@@ -1,6 +1,5 @@
-import java.io.BufferedReader;
-import java.io.InputStreamReader;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class PhraseMaker {
@@ -9,6 +8,10 @@ public class PhraseMaker {
     public static void main(String[] args) {
         try {
             Dictionary dictionary = new Dictionary(args[0]);
+            Contractions contractions = null;
+            if((args[1]) != null) {
+                contractions = new Contractions(args[1]);
+            }
             boolean valid1 = false;
 
             while (!valid1) {
@@ -17,10 +20,10 @@ public class PhraseMaker {
 
                 switch (option) {
                     case "1":
-                        valid1 = case1(dictionary);
+                        valid1 = case1(dictionary, contractions);
                         break;
                     case "2":
-                        valid1 = case2(dictionary);
+                        valid1 = case2(dictionary, contractions);
                         break;
                     case "Q":
                         System.out.println("Quitting. Goodbye.");
@@ -75,13 +78,15 @@ public class PhraseMaker {
         }
         return valid1;
     }
-    public static boolean case1(Dictionary dictionary) {
+    public static boolean case1(Dictionary dictionary, Contractions contractions) {
         String input = "";
         while (!(input.equals("d") || input.equals("q"))) {
             input = getInput();
 
             if (!input.equals("d") && !input.equals("q")) {
                 String[] words = input.split(" ");
+                words = contractions.parseContractions(words);
+                System.out.println(Arrays.toString(words));
                 boolean allValid = getValid(words, input, dictionary);
                 if (allValid) {
                     VowelSwapper vowelSwapper = new VowelSwapper(dictionary);
@@ -92,13 +97,15 @@ public class PhraseMaker {
         }
         return(continueOrQuitSwitch(input));
     }
-    public static boolean case2(Dictionary dictionary) {
+    public static boolean case2(Dictionary dictionary, Contractions contractions) {
         String input = "";
         while (!(input.equals("d") || input.equals("q"))) {
             input = getInput();
 
             if (!input.equals("d") && !input.equals("q")) {
                 String[] words = input.split(" ");
+                words = contractions.parseContractions(words);
+                System.out.println(Arrays.toString(words));
                 boolean allValid = getValid(words, input, dictionary);
                 if (allValid) {
                     VowelAdder vowelAdder = new VowelAdder(dictionary);
